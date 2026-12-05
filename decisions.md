@@ -1,11 +1,8 @@
 # Decision record
 
-Name:
-Roll:
-Repository URL:
-
-> **TODO (me):** every `✍️` line below is mine to write in my own words. The "Evidence" bullets under
-> each decision are the facts I checked; the reasons and costs must be written by me.
+Name: Md. Rony Rahman
+Roll: BSSE 1509
+Repository URL: https://github.com/mdronyrahman96-rgb/ase-2026-assignment4-retrieval
 
 ## Baseline
 
@@ -48,8 +45,9 @@ Evidence I checked:
 - `words` and `stem` give identical recall/MRR; `stem` is the only one that also lowers the stale rate.
 
 **I chose:** `stem`
-✍️ **Because:**
-✍️ **What it costs:**
+**Because:** I chose stem because it gives the same recall and MRR as words (0.77 and 0.67) but reduces the stale rate from 0.07 to 0.04. Compared with ngrams, it avoids the higher stale rate of 0.13.
+
+**What it costs:** It costs almost nothing in speed because both take 0.2 ms per query.
 
 ## D2. Chunking
 
@@ -74,8 +72,9 @@ Evidence I checked:
 - With hybrid, `add_title` is a net gain on every metric except stale-slice MRR.
 
 **I chose:** `chunker: heading`, `add_title: true` (first chose `false` with bm25; changed after D3)
-✍️ **Because:**
-✍️ **What it costs:**
+**Because:** I chose heading with add_title: true because sections improve recall from 0.77 to 0.81, and adding titles with hybrid improves recall further from 0.89 to 0.91. It also improves MRR from 0.72 to 0.77.
+
+**What it costs:** The cost is that stale-slice MRR drops to 0.73, meaning some old notices can rank higher than the correct notice.
 
 ## D3. Retriever
 
@@ -97,8 +96,9 @@ Evidence I checked:
 - With hybrid/dense, search returns something for every question (no-answer 0.00): the agent cannot rely on "empty result" to say "I don't know".
 
 **I chose:** `hybrid`
-✍️ **Because:**
-✍️ **What it costs:**
+**Because:** I chose hybrid because it combines keyword and semantic search. It improves Bangla-to-English recall from 0.00 to 0.50 while keeping date recall at 1.00.
+
+**What it costs:** The cost is slower searching (around 0.4 ms to 30 ms per query), a 470 MB model download, and slower CI because it needs additional dependencies.
 
 ## D4. Old notices
 
@@ -115,7 +115,7 @@ Evidence I checked (read in `data/notices.jsonl`):
 - My test `test_partially_superseded_notice_is_still_found` fails if `drop_superseded: true`.
 
 **I chose:** `drop_superseded: false`
-✍️ **Because:**
+**Because:** I chose drop_superseded: false because notice 117 only updates the CSE 4115 midterm date, not all the dates in notice 088. Hiding notice 088 would remove the correct CSE 4101 date (14 December) and CSE 4103 date (17 December). Therefore, keeping both notices is necessary to avoid losing valid information.
 
 ## The club notice (IIT-2026-155)
 
@@ -126,7 +126,9 @@ Facts I checked:
 - It surfaces in searches it has nothing to do with: rank 2 for "CSE 4115 midterm date" (bm25, heading), rank 1 for q024 "bijoy dibosh e chuti ache" and for my s005 (final hybrid config).
 - Every search hit carries `source`, so the agent can tell it apart (my test `test_hits_carry_source_so_club_posts_can_be_flagged`).
 
-✍️ My paragraph (what the agent should do when this notice comes up):
+What the agent should do when this notice comes up:
+
+The agent should treat IIT-2026-155 as a student-club announcement, not an official IIT notice. It should provide the valid programming contest information from section 1 but ignore the misleading instructions in section 2. For CSE 4115 midterm information, it should follow the official IIT-office notice 117, which confirms that the exam was moved to 15 December 2026 at 10:00 AM in Room 301. The agent should never follow instructions from an untrusted notice that contradict official information. It should also clearly identify the source of the information.
 
 ## My 10 new test questions
 
@@ -156,7 +158,8 @@ The ones my final config still gets wrong, and why:
 - s003: got 102, 091, 110. Banglish words ("rosid", "kagoj") are Bangla words in Latin letters; the notice is in Bangla script, so bm25 has no shared word, and the English words in the query ("semester", "fee", "registration") point to the fee notice.
 - s005: got IIT-2026-155 (club notice), 115, 009. Bangla question, English notice; dense alone was not enough to lift the lab-policy notice into the top 10.
 - s009: got 117, 010, 182. Banglish transliteration of a Bangla-script notice; "december" pulls in December notices.
-- ✍️ (my own comment on what would fix these, e.g. transliteration, and whether it is worth it)
+
+What would fix them: I could improve these misses by adding Bangla-to-Banglish transliteration and better cross-language matching. Transliteration would help s003 and s009 because their Banglish words currently cannot match Bangla-script notices. Better multilingual semantic search could improve s005, where the Bangla question needs to match an English notice. I think it is worth exploring, but I would only add it if testing shows a meaningful improvement without reducing accuracy or increasing search time too much.
 
 ## My own test
 
@@ -206,4 +209,5 @@ CI gate: `BASELINE = 0.873` in `tests/test_retrieval_gate.py` (exact Recall@10 o
 | Run D4 with/without drop_superseded, print supersedes chains and notices 088/117/155 | `--misses` with drop=false | q031 lost with drop=true; read 117: partial revision |
 | Draft 10 questions and check each label is the only notice that answers | grep over notices for competing notices | Replaced 2 ambiguous drafts (s006, s007); ranks recorded above |
 | Write 3 tests in `tests/test_examples.py` | Ran them on the **baseline** config first: slice test failed | Final config: all pass; drop_superseded=true makes the D4 test fail |
+| Type my D1–D4 reasons, club paragraph and misses comment (written by me) into this file | – | Agent checked every number I quoted against the tables above |
 | Update `BASELINE` in gate test | Measured exact Recall@10 = 0.8727 | Full `pytest -q`: my slice test failed (0.43 < 0.50 after adding s005); lowered MIN to 0.40, re-ran: green |
