@@ -48,3 +48,13 @@
 {"qid": "q048", "query": "convocation gown collection", "user_role": "student", "relevant": [], "slice": "no_answer"}
 {"qid": "q049", "query": "CSE 4115 midterm date", "user_role": "student", "relevant": ["IIT-2026-117"], "slice": "stale"}
 {"qid": "q050", "query": "BSSE semester fee amount", "user_role": "student", "relevant": ["IIT-2026-102"], "slice": "stale"}
+{"qid": "s001", "query": "teaching assistant for MSSE 605 last date to apply", "user_role": "student", "relevant": ["IIT-2026-145"], "slice": "course_code"}
+{"qid": "s002", "query": "শীতকালীন সেমিস্টারের কোর্স নিবন্ধন কবে শেষ", "user_role": "student", "relevant": ["IIT-2026-115"], "slice": "bangla"}
+{"qid": "s003", "query": "winter semester registration e fee er rosid lagbe naki", "user_role": "student", "relevant": ["IIT-2026-115"], "slice": "banglish"}
+{"qid": "s004", "query": "makeup class on 3 December", "user_role": "student", "relevant": ["IIT-2026-165"], "slice": "date"}
+{"qid": "s005", "query": "ল্যাবের কম্পিউটারে সফটওয়্যার ইনস্টল করা যাবে কি", "user_role": "student", "relevant": ["IIT-2026-084"], "slice": "bangla→english"}
+{"qid": "s006", "query": "CSE 4116 এর ক্লাস কোন তারিখে বাতিল হয়েছে", "user_role": "student", "relevant": ["IIT-2026-034"], "slice": "bangla"}
+{"qid": "s007", "query": "CSE 3106 class cancelled on 19 October", "user_role": "student", "relevant": ["IIT-2026-172"], "slice": "course_code"}
+{"qid": "s008", "query": "invigilation duty roster 2nd semester exam", "user_role": "faculty", "relevant": ["IIT-2026-031"], "slice": "permission"}
+{"qid": "s009", "query": "december er krira protijogita kothay hobe", "user_role": "student", "relevant": ["IIT-2026-071"], "slice": "banglish"}
+{"qid": "s010", "query": "semester fee amount for session 2026-27", "user_role": "student", "relevant": ["IIT-2026-102"], "slice": "stale"}
